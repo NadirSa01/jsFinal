@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Photo Gallery</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #image {
+      width: 100%;
+      max-width: 700px;
+      height: 350px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 22px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .preview {
+      width: 140px;
+      height: 100px;
+      margin: 6px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .preview:hover {
+      border-color: #333;
+    }
+
+    .preview:focus-visible {
+      outline: none;
+      border-color: #0057ff;
+      box-shadow: 0 0 0 4px rgba(0, 87, 255, 0.25);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>My Interactive Gallery</h1>
+
+  <div id="image" aria-live="polite">Hover over an image below to display here.</div>
+
+  <img class="preview" src="images/pic1.jpg" alt="A sunset over the ocean" />
+  <img class="preview" src="images/pic2.jpg" alt="A snowy mountain peak" />
+  <img class="preview" src="images/pic3.jpg" alt="A city street at night with lights" />
+  <img class="preview" src="images/pic4.jpg" alt="A forest path with tall trees" />
+  <img class="preview" src="images/pic5.jpg" alt="A beach with palm trees" />
+  <img class="preview" src="images/pic6.jpg" alt="A lake reflecting mountains" />
+
+  <script>
+    window.onload = function () {
+      console.log("✅ Page loaded (onload fired)");
+
+      addTabindex();     
+      addListeners();    
+    };
+
+    function upDate(previewPic) {
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageDiv.textContent = previewPic.alt;
+    }
+
+    function unDo() {
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.textContent = "Hover over an image below to display here.";
+    }
+
+    function addTabindex() {
+      console.log("✅ Adding tabindex to thumbnails");
+
+      const previews = document.getElementsByClassName("preview");
+
+      for (let i = 0; i < previews.length; i++) {
+        previews[i].setAttribute("tabindex", "0");
+      }
+    }
+
+    function addListeners() {
+      const previews = document.getElementsByClassName("preview");
+
+      for (let i = 0; i < previews.length; i++) {
+        previews[i].addEventListener("mouseover", function () {
+          upDate(previews[i]);
+        });
+
+        previews[i].addEventListener("mouseleave", function () {
+          unDo();
+        });
+
+        previews[i].addEventListener("focus", function () {
+          upDate(previews[i]);
+        });
+
+        previews[i].addEventListener("blur", function () {
+          unDo();
+        });
+      }
+    }
+  </script>
+</body>
+</html>
